@@ -18,27 +18,35 @@ fn main() {
      };
     
         let path = entry.path();
-        println!("{:?}", path);
-
-        match path.extension() {
-            Some(ext) => {
-                match ext.to_str() {
-                    Some(ext_string)=>{
-                        println!("{:?} -> {}", path.file_name(), ext_string);
-                    }
-                    None => {
-                        println!("{:?} => invalid unicode extension", path.file_name())
-                    }
-                }
-                
-            }
-            
+        
+        let name = match path.file_name().and_then(|n| n.to_str()){
+            Some(n)=> n,
             None => {
-                if let Some(name) = path.file_name().and_then(|n| n.to_str()) {
-                println!("{} → no extension", name);
-             }
-           }
+                println!("Invalid file name");
+                continue;
+            } 
+        };
 
+        let ext = match path.extension().and_then(|e| e.to_str()){
+            Some(e) => e.to_lowercase(),
+            None => {
+                println!("{} -> no extension", name);
+                continue;
+            }
+        };
+
+        let category = get_categories(&ext);
+        
+        println!("{} name, {} category", name, category);
+    }
+
+    fn get_categories(ext : &str) -> &str{
+        match ext{
+            "jpg" | "jpeg" | "png" | "gif" | "webp" => "images",
+            "mp4" | "mkv" | "avi" => "videos",
+            "pdf" | "xlsx" | "doc" | "csv" => "documents",
+            "mp3" | "wav" => "audio",
+             _ => "others"
         }
     }
 
