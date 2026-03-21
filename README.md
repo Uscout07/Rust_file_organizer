@@ -70,9 +70,13 @@ cd smart-file-organizer
 ### 2. Run the project
 
 ```bash
-cargo run
+cargo run -- "path" 
 ```
+Dry run
 
+```bash
+cargo run -- "path" --dry-run
+```
 ---
 
 ## 🧪 Example Output
